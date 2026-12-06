@@ -1,0 +1,776 @@
+<!doctype html><html><head><meta charset=utf8><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a6b7c"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="أكوا إكسبريس"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Aqua Express financial</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: module rail on the right (RTL) + working area; the rail becomes a scrolling top bar at phone width */
+:root{
+  --bg:#f2f6f7; --surface:#ffffff; --ink:#12262b; --muted:#5b7076; --line:#d9e3e6;
+  --accent:#0a6b7c; --accent-soft:#dff0f3; --on-accent:#ffffff;
+  --good:#1b7a4b; --good-soft:#e0f3e8; --warn:#9a6200; --warn-soft:#fbefd5; --bad:#b0341e; --bad-soft:#fbe4de;
+  --font:'IBM Plex Sans Arabic',system-ui,'Segoe UI',Tahoma,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d1b1f; --surface:#14272d; --ink:#e4eef0; --muted:#93aab0; --line:#243a41;
+    --accent:#4fc1d3; --accent-soft:#15363d; --on-accent:#06232a;
+    --good:#5ccf94; --good-soft:#123a29; --warn:#e7b34f; --warn-soft:#3d2f10; --bad:#f08a74; --bad-soft:#3f1d16;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d1b1f; --surface:#14272d; --ink:#e4eef0; --muted:#93aab0; --line:#243a41;
+  --accent:#4fc1d3; --accent-soft:#15363d; --on-accent:#06232a;
+  --good:#5ccf94; --good-soft:#123a29; --warn:#e7b34f; --warn-soft:#3d2f10; --bad:#f08a74; --bad-soft:#3f1d16;
+  color-scheme:dark;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.6}
+*{box-sizing:border-box}
+.shell{
+  max-width:1220px;margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;align-items:start;
+  padding-block:20px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.rail{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 12px;display:flex;flex-direction:column;gap:6px;position:sticky;top:16px}
+.brand{padding:0 8px 14px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.brand b{display:block;font-size:17px;font-weight:700}
+.brand span{font-size:12.5px;color:var(--muted)}
+.rail a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:500;white-space:nowrap}
+.rail a:hover{background:var(--accent-soft)}
+.rail a[aria-current="page"]{background:var(--accent);color:var(--on-accent)}
+.rail a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.badge{font-size:11.5px;background:var(--bad-soft);color:var(--bad);border-radius:99px;padding:0 8px;font-weight:600}
+.rail a[aria-current="page"] .badge{background:var(--on-accent);color:var(--accent)}
+.note{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--warn-soft);color:var(--warn);font-size:12.5px;line-height:1.5}
+main{min-width:0}
+h1{font-size:24px;margin:0 0 4px;font-weight:700;text-wrap:balance}
+h2{font-size:16px;margin:0 0 12px;font-weight:600}
+.sub{color:var(--muted);margin:0 0 20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.kpi small{display:block;color:var(--muted);font-size:13px}
+.kpi strong{display:block;font-size:22px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi.bad strong{color:var(--bad)} .kpi.warn strong{color:var(--warn)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.list{display:flex;flex-direction:column}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .t{min-width:0} .row .t small{display:block;color:var(--muted);font-size:13px}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;border-radius:99px;padding:1px 10px;white-space:nowrap}
+.pill.good{background:var(--good-soft);color:var(--good)} .pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)} .pill.info{background:var(--accent-soft);color:var(--accent)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;align-items:center}
+input,select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+input[type=search]{flex:1 1 220px}
+.chip{font:inherit;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:5px 14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn{font:inherit;font-weight:600;background:var(--accent);color:var(--on-accent);border:0;border-radius:8px;padding:8px 16px;cursor:pointer}
+.btn.ghost{background:var(--accent-soft);color:var(--accent)}
+.btn[disabled]{opacity:.5;cursor:default}
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{text-align:right;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12.5px;color:var(--muted);font-weight:600;background:var(--bg);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.n,th.n{font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:5px;width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--good)} .bar.warn i{background:var(--warn)} .bar.bad i{background:var(--bad)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card h3{margin:0;font-size:16px}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}
+.meta dt{color:var(--muted)} .meta dd{margin:0;font-variant-numeric:tabular-nums}
+.rec{background:var(--bg);border-radius:8px;padding:10px 12px;font-size:14px}
+.rec ul{margin:6px 0 0;padding-inline-start:18px}
+.builder{display:grid;gap:12px}
+.field{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.addrow{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.addrow .field{flex:1 1 150px}
+.totals{display:grid;gap:4px;margin-top:6px;font-variant-numeric:tabular-nums}
+.totals div{display:flex;justify-content:space-between;gap:12px}
+.totals .grand{font-weight:700;font-size:18px;border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
+.xbtn{background:none;border:0;color:var(--bad);cursor:pointer;font:inherit}
+.empty{color:var(--muted);padding:14px 0;text-align:center}
+#toast{position:fixed;inset-inline:0;bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;pointer-events:none;z-index:20}
+#toast span{background:var(--ink);color:var(--bg);padding:9px 18px;border-radius:8px;font-weight:500;opacity:0;transition:opacity .2s}
+#toast.on span{opacity:1}
+.sep{border:0;border-top:1px solid var(--line);margin:6px 8px;width:calc(100% - 16px)}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;align-items:end}
+.formgrid .field{min-width:0}
+.subtotal td{background:var(--bg);font-weight:600}
+td.in{color:var(--good)} td.out{color:var(--bad)}
+.pos{color:var(--good)} .neg{color:var(--bad)}
+tfoot td{font-weight:700;background:var(--bg);border-top:2px solid var(--line);border-bottom:0}
+.catrow{display:grid;grid-template-columns:150px minmax(0,1fr) 90px;gap:10px;align-items:center;padding:6px 0}
+.catrow b{text-align:left;font-variant-numeric:tabular-nums}
+.bar.wide{width:auto;margin:0}
+.chartwrap{overflow-x:auto}
+.chartwrap svg{display:block}
+.gl{stroke:var(--line);stroke-width:1}
+.ax{fill:var(--muted);font-size:11px;font-family:var(--font)}
+.bp{fill:var(--accent)} .bn{fill:var(--bad)} .part{opacity:.5}
+.hint{color:var(--muted);font-size:13px;margin:10px 0 0}
+@media (max-width:820px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:16px}
+  .rail{position:static;flex-direction:row;overflow-x:auto;padding:8px;gap:4px;align-items:center}
+  .brand,.note,.sep{display:none}
+  .catrow{grid-template-columns:110px minmax(0,1fr) 78px}
+  .rail a{padding:8px 14px}
+}
+@media (prefers-reduced-motion:reduce){#toast span{transition:none}}
+</style>
+
+<div class="shell" dir="rtl" lang="ar">
+  <nav class="rail" aria-label="الأقسام">
+    <div class="brand"><b>نظام الإدارة</b><span>مستلزمات المزارع السمكية والاستشارات</span></div>
+    <a href="#home" data-v="home">الرئيسية</a>
+    <a href="#stock" data-v="stock">المخزون <span class="badge" id="b-stock"></span></a>
+    <a href="#farms" data-v="farms">المزارع</a>
+    <a href="#visits" data-v="visits">الزيارات والتوصيات</a>
+    <a href="#quotes" data-v="quotes">عروض الأسعار</a>
+    <hr class="sep">
+    <a href="#sales" data-v="sales">المبيعات اليومية</a>
+    <a href="#purchases" data-v="purchases">المشتريات</a>
+    <a href="#money" data-v="money">المديونيات <span class="badge" id="b-money"></span></a>
+    <a href="#cash" data-v="cash">التدفقات المالية</a>
+    <a href="#expenses" data-v="expenses">المصروفات التشغيلية</a>
+    <a href="#profit" data-v="profit">الأرباح</a>
+    <div class="note">البيانات تُحفظ على هذا الجهاز فقط. خذ نسخة احتياطية من الرئيسية بشكل دوري. الأسماء والأرقام الحالية أمثلة.</div>
+  </nav>
+  <main id="view"></main>
+</div>
+<div id="toast" role="status" aria-live="polite"><span></span></div>
+
+<script>
+const TODAY = new Date('2026-12-04');
+const fmt = n => Number(n).toLocaleString('en-US');
+const egp = n => fmt(Math.round(n)) + ' ج.م';
+const dt = d => d.replace(/-/g, '/');
+const daysTo = d => Math.round((new Date(d) - TODAY) / 864e5);
+
+const items = [
+  {id:1, name:'علف عائم 32% بروتين', cat:'أعلاف', unit:'كيس 25 كجم', qty:420, min:150, price:1150, batch:'F-2611', exp:'2027-03-15'},
+  {id:2, name:'علف عائم 25% بروتين', cat:'أعلاف', unit:'كيس 25 كجم', qty:96, min:150, price:980, batch:'F-2610', exp:'2027-01-20'},
+  {id:3, name:'علف بادئ للزريعة', cat:'أعلاف', unit:'كيس 10 كجم', qty:60, min:40, price:760, batch:'S-2609', exp:'2026-12-28'},
+  {id:4, name:'بروبيوتيك للأحواض', cat:'أدوية وإضافات', unit:'عبوة 1 لتر', qty:38, min:20, price:430, batch:'P-2608', exp:'2027-06-01'},
+  {id:5, name:'جير حي لتعقيم الأحواض', cat:'كيماويات', unit:'كيس 40 كجم', qty:140, min:60, price:210, batch:'L-2611', exp:'2028-01-01'},
+  {id:6, name:'مضاد طفيليات خارجية', cat:'أدوية وإضافات', unit:'عبوة 5 لتر', qty:14, min:15, price:1850, batch:'M-2605', exp:'2027-02-10'},
+  {id:7, name:'طقم قياس pH وأمونيا', cat:'معدات', unit:'طقم', qty:22, min:10, price:650, batch:'K-2610', exp:'2027-09-30'},
+  {id:8, name:'جهاز أكسجة (بلوور) 2 حصان', cat:'معدات', unit:'جهاز', qty:6, min:3, price:18500, batch:'—', exp:null},
+  {id:9, name:'شبك تربية فتحة 2 سم', cat:'معدات', unit:'متر', qty:300, min:100, price:85, batch:'—', exp:null}
+];
+const farms = [
+  {id:1, name:'مزرعة الأمل', owner:'م. سيد عبد الله', place:'كفر الشيخ', ponds:12, fish:'بلطي', balance:48300, last:'2026-11-28'},
+  {id:2, name:'مزرعة النيل الأزرق', owner:'أ. هالة محمود', place:'دمياط', ponds:8, fish:'بوري ودنيس', balance:0, last:'2026-11-20'},
+  {id:3, name:'مزارع البركة', owner:'م. ياسر فتحي', place:'الشرقية', ponds:20, fish:'قراميط وبلطي', balance:126000, last:'2026-11-12'},
+  {id:4, name:'مزرعة الريان', owner:'أ. مصطفى جمعة', place:'البحيرة', ponds:6, fish:'جمبري', balance:14800, last:'2026-12-01'}
+];
+const visits = [
+  {id:1, farm:4, date:'2026-12-01', eng:'م. أحمد سمير', quoted:false,
+   note:'الأمونيا مرتفعة في الحوضين 3 و4. ننصح بخفض كمية العلف 20% وتجديد جزء من المياه ومعالجة بالبروبيوتيك.',
+   recs:[{item:4, qty:6}, {item:7, qty:1}]},
+  {id:2, farm:1, date:'2026-11-28', eng:'م. منى عادل', quoted:false,
+   note:'النمو أقل من المتوقع في الأحواض من 5 إلى 8. ننصح بالتحول إلى علف 32% بروتين لمدة 3 أسابيع مع وزن عينة كل أسبوع.',
+   recs:[{item:1, qty:60}]},
+  {id:3, farm:3, date:'2026-11-12', eng:'م. أحمد سمير', quoted:true,
+   note:'ظهور طفيليات خارجية على عينة من الأسماك. علاج الأحواض المصابة وتعقيمها بالجير قبل الدورة القادمة.',
+   recs:[{item:6, qty:4}, {item:5, qty:30}]}
+];
+const invoices = [
+  {no:'INV-1042', farm:3, amount:126000, due:'2026-11-25', paid:false},
+  {no:'INV-1051', farm:1, amount:48300, due:'2026-12-15', paid:false},
+  {no:'INV-1055', farm:4, amount:14800, due:'2026-12-20', paid:false},
+  {no:'INV-1038', farm:2, amount:33400, due:'2026-11-18', paid:true, paidOn:'2026-11-26'}
+];
+const quotes = [
+  {no:'Q-2026-0187', farm:3, date:'2026-11-12', total:9400 + 6300, status:'مرسل'},
+  {no:'Q-2026-0188', farm:2, date:'2026-11-20', total:33400, status:'مقبول'}
+];
+const state = {q:'', cat:'الكل', month:'2026-12', inv:1055,
+  draft:{farm:'', lines:[], disc:0, pick:1, qty:1},
+  sale:{date:'2026-12-04', farm:0, item:1, qty:1, price:1150, pay:'نقدي'},
+  exp:{date:'2026-12-04', cat:'مواصلات ووقود', desc:'', amt:0},
+  pur:{date:'2026-12-04', sup:'مورد أعلاف', amt:0},
+  buy:{date:'2026-12-04', item:1, qty:1, cost:1000, sup:'مورد أعلاف', pay:'تحويل'},
+  trail:[]};
+const TITLES = {home:'الرئيسية', stock:'المخزون', farms:'المزارع', visits:'الزيارات والتوصيات', quotes:'عروض الأسعار', sales:'المبيعات اليومية', purchases:'المشتريات', money:'المديونيات', cash:'التدفقات المالية', expenses:'المصروفات التشغيلية', profit:'الأرباح'};
+
+/* ---- المبيعات والمالية: بيانات تجريبية ---- */
+const MN = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const MONTH_TABS = [['2026-11','نوفمبر 2026'], ['2026-12','ديسمبر 2026']];
+const EXP_CATS = ['إيجار','رواتب','مواصلات ووقود','كهرباء ومياه واتصالات','صيانة','تسويق','أخرى'];
+const SUPPLIERS = ['مورد أعلاف','مورد أدوية وإضافات','مورد كيماويات','مورد معدات'];
+const OPENING_CASH = 250000;
+const services = [
+  {id:101, name:'زيارة استشارية', cat:'خدمات', unit:'زيارة', price:3000, cost:800, svc:true},
+  {id:102, name:'عقد استشارات شهري', cat:'خدمات', unit:'شهر', price:12000, cost:4000, svc:true}
+];
+const costs = {1:1000, 2:850, 3:640, 4:340, 5:165, 6:1500, 7:480, 8:15000, 9:62};
+items.forEach(i => i.cost = costs[i.id]);
+const catalog = items.concat(services);
+const prod = id => catalog.find(i => i.id === id);
+let seq = 0;
+const sales = [
+  ['2026-11-01', 3, 1, 150, 1150, 'تحويل'],
+  ['2026-11-03', 2, 2, 80, 980, 'نقدي'],
+  ['2026-11-05', 0, 8, 2, 18500, 'نقدي'],
+  ['2026-11-07', 3, 5, 200, 210, 'تحويل'],
+  ['2026-11-09', 1, 101, 1, 3000, 'نقدي'],
+  ['2026-11-10', 2, 102, 1, 12000, 'تحويل'],
+  ['2026-11-12', 3, 6, 4, 1850, 'تحويل'],
+  ['2026-11-13', 0, 4, 10, 430, 'نقدي'],
+  ['2026-11-15', 1, 1, 42, 1150, 'آجل', 'INV-1051'],
+  ['2026-11-17', 4, 7, 6, 650, 'نقدي'],
+  ['2026-11-20', 4, 6, 8, 1850, 'آجل', 'INV-1055'],
+  ['2026-11-22', 3, 1, 100, 1150, 'تحويل'],
+  ['2026-11-24', 2, 1, 60, 1150, 'تحويل'],
+  ['2026-11-26', 0, 9, 300, 85, 'نقدي'],
+  ['2026-11-28', 1, 3, 40, 760, 'نقدي'],
+  ['2026-12-01', 3, 1, 80, 1150, 'تحويل'],
+  ['2026-12-02', 0, 5, 60, 210, 'نقدي'],
+  ['2026-12-02', 1, 101, 1, 3000, 'نقدي'],
+  ['2026-12-03', 2, 2, 50, 980, 'تحويل'],
+  ['2026-12-04', 0, 7, 3, 650, 'نقدي']
+].map(([date, farm, item, qty, price, pay, inv]) => ({id:++seq, date, farm, item, qty, price, pay, inv}));
+const expenses = [
+  ['2026-11-01', 'إيجار', 'المخزن والمكتب', 12000],
+  ['2026-11-01', 'رواتب', 'رواتب الفريق', 28000],
+  ['2026-11-05', 'مواصلات ووقود', 'زيارات المهندسين', 4200],
+  ['2026-11-10', 'كهرباء ومياه واتصالات', 'فواتير الشهر', 2300],
+  ['2026-11-12', 'كهرباء ومياه واتصالات', 'إنترنت وموبايلات', 900],
+  ['2026-11-18', 'صيانة', 'سيارة النقل', 3500],
+  ['2026-11-25', 'تسويق', 'طباعة كتالوج الأصناف', 1500],
+  ['2026-12-01', 'إيجار', 'المخزن والمكتب', 12000],
+  ['2026-12-01', 'رواتب', 'رواتب الفريق', 28000],
+  ['2026-12-03', 'مواصلات ووقود', 'بنزين زيارات الأسبوع', 1800]
+].map(([date, cat, desc, amt]) => ({id:++seq, date, cat, desc, amt}));
+const purchases = [
+  ['2026-11-04', 'مورد أعلاف', 300000],
+  ['2026-11-12', 'مورد أدوية وإضافات', 45000],
+  ['2026-11-20', 'مورد معدات', 60000],
+  ['2026-11-27', 'مورد أعلاف', 180000],
+  ['2026-12-02', 'مورد أعلاف', 150000]
+].map(([date, sup, amt]) => ({id:++seq, date, sup, amt}));
+/* يناير إلى أكتوبر كإجماليات شهرية: [مبيعات، تكلفة بضاعة، مصروفات] */
+const PAST = [
+  [520000, 425000, 47000], [480000, 392000, 46000], [610000, 497000, 48000], [690000, 560000, 49000],
+  [740000, 600000, 51000], [710000, 578000, 50000], [650000, 531000, 50000], [600000, 492000, 51000],
+  [670000, 548000, 51000], [760000, 616000, 52000]
+];
+
+const $ = s => document.querySelector(s);
+const view = $('#view');
+const item = id => items.find(i => i.id === id);
+const farm = id => farms.find(f => f.id === id);
+const stockState = i => i.qty < i.min ? ['bad','تحت الحد'] : i.qty < i.min * 1.3 ? ['warn','قارب على النفاد'] : ['good','متوفر'];
+const expPill = i => {
+  if (!i.exp) return '<span class="pill info">بدون صلاحية</span>';
+  const d = daysTo(i.exp);
+  if (d < 0) return '<span class="pill bad">منتهي</span>';
+  if (d <= 90) return `<span class="pill warn">${d} يوم</span> <small>${dt(i.exp)}</small>`;
+  return `<small>${dt(i.exp)}</small>`;
+};
+const overdue = () => invoices.filter(v => !v.paid && daysTo(v.due) < 0);
+const lowItems = () => items.filter(i => i.qty < i.min);
+const nearExp = () => items.filter(i => i.exp && daysTo(i.exp) <= 90);
+
+function toast(msg){
+  const t = $('#toast'); t.firstElementChild.textContent = msg; t.classList.add('on');
+  clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2400);
+}
+function badges(){
+  const a = lowItems().length, b = overdue().length;
+  $('#b-stock').textContent = a || ''; $('#b-stock').hidden = !a;
+  $('#b-money').textContent = b || ''; $('#b-money').hidden = !b;
+}
+
+function home(){
+  const stockVal = items.reduce((s,i) => s + i.qty * i.price, 0);
+  const owed = invoices.filter(v => !v.paid).reduce((s,v) => s + v.amount, 0);
+  const od = overdue();
+  view.innerHTML = `
+    <h1>الرئيسية</h1><p class="sub">ملخص اليوم ${dt('2026-12-04')}</p>
+    <div class="kpis">
+      <div class="kpi"><small>قيمة المخزون بسعر البيع</small><strong>${egp(stockVal)}</strong></div>
+      <div class="kpi ${od.length?'bad':''}"><small>مستحق على المزارع</small><strong>${egp(owed)}</strong></div>
+      <div class="kpi ${lowItems().length?'warn':''}"><small>أصناف تحت الحد الأدنى</small><strong>${lowItems().length}</strong></div>
+      <div class="kpi"><small>زيارات آخر 30 يومًا</small><strong>${visits.length}</strong></div>
+      <div class="kpi ${monthData(TODAY.getUTCMonth()).net < 0 ? 'warn' : ''}"><small>صافي ربح ${MN[TODAY.getUTCMonth()]} حتى الآن</small><strong>${egp(monthData(TODAY.getUTCMonth()).net)}</strong></div>
+    </div>
+    <div class="cols">
+      <section class="panel"><h2>الصفحات التي زرتها</h2><div class="list">
+        ${state.trail.length ? state.trail.map((t, i) => `<div class="row"><div class="t">${TITLES[t.v]}<small>${i === 0 ? 'آخر صفحة · ' : ''}${t.at}</small></div><button class="btn ghost" data-act="go" data-v="${t.v}">فتح</button></div>`).join('') : '<div class="empty">لم تتنقل بين الصفحات بعد. كل صفحة تفتحها تظهر هنا.</div>'}
+      </div></section>
+      <section class="panel"><h2>النسخة الاحتياطية</h2>
+        <p class="hint" style="margin:0 0 12px">البيانات محفوظة على هذا الجهاز. احفظ نسخة في ملف بشكل دوري، واستعدها عند تغيير التليفون.</p>
+        <div class="tools" style="margin:0"><button class="btn" data-act="backup">حفظ نسخة احتياطية</button><button class="btn ghost" data-act="restore">استعادة نسخة</button></div>
+        <input type="file" id="rf" accept="application/json,.json" hidden>
+      </section>
+      <section class="panel"><h2>يحتاج انتباهك</h2><div class="list">
+        ${lowItems().map(i => `<div class="row"><div class="t">${i.name}<small>المتاح ${i.qty} والحد الأدنى ${i.min}</small></div><span class="pill bad">نقص مخزون</span></div>`).join('')}
+        ${nearExp().map(i => `<div class="row"><div class="t">${i.name}<small>باتش ${i.batch}</small></div><span class="pill warn">ينتهي خلال ${daysTo(i.exp)} يوم</span></div>`).join('')}
+        ${od.map(v => `<div class="row"><div class="t">${farm(v.farm).name}<small>${v.no} · ${egp(v.amount)}</small></div><span class="pill bad">متأخرة ${-daysTo(v.due)} يوم</span></div>`).join('')}
+      </div></section>
+      <section class="panel"><h2>آخر الزيارات</h2><div class="list">
+        ${visits.map(v => `<div class="row"><div class="t">${farm(v.farm).name}<small>${v.eng} · ${dt(v.date)}</small></div>
+          <button class="btn ghost" data-act="go" data-v="visits">التوصيات</button></div>`).join('')}
+      </div></section>
+    </div>`;
+}
+
+function stock(){
+  const cats = ['الكل', ...new Set(items.map(i => i.cat))];
+  view.innerHTML = `
+    <h1>المخزون</h1><p class="sub">الكميات حسب الباتش وتاريخ الصلاحية. الأصناف التي تقل عن الحد الأدنى تظهر بالأحمر.</p>
+    <div class="tools">
+      <input type="search" id="q" placeholder="ابحث باسم الصنف أو رقم الباتش" value="${state.q}" aria-label="بحث في المخزون">
+      ${cats.map(c => `<button class="chip" data-act="cat" data-c="${c}" aria-pressed="${state.cat===c}">${c}</button>`).join('')}
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>الصنف</th><th>الفئة</th><th class="n">المتاح</th><th>الباتش</th><th>الصلاحية</th><th class="n">سعر الوحدة</th></tr></thead>
+      <tbody id="stockBody"></tbody></table></div>`;
+  paintStock();
+}
+function paintStock(){
+  const q = state.q.trim();
+  const rows = items.filter(i => (state.cat === 'الكل' || i.cat === state.cat) && (!q || i.name.includes(q) || i.batch.toLowerCase().includes(q.toLowerCase())));
+  $('#stockBody').innerHTML = rows.length ? rows.map(i => {
+    const [k, label] = stockState(i);
+    const pct = Math.min(100, Math.round(i.qty / (i.min * 3) * 100));
+    return `<tr><td><b>${i.name}</b><br><small>${i.unit}</small></td><td>${i.cat}</td>
+      <td class="n">${fmt(i.qty)} <span class="pill ${k}">${label}</span><div class="bar ${k}"><i style="width:${pct}%"></i></div></td>
+      <td class="n">${i.batch}</td><td>${expPill(i)}</td><td class="n">${egp(i.price)}</td></tr>`;
+  }).join('') : '<tr><td colspan="6" class="empty">لا توجد أصناف مطابقة.</td></tr>';
+}
+
+function farmsView(){
+  view.innerHTML = `<h1>المزارع</h1><p class="sub">كل مزرعة عميل: بياناتها وزياراتها ومديونيتها في مكان واحد.</p>
+    <div class="cards">${farms.map(f => `
+      <article class="card"><h3>${f.name}</h3>
+        <dl class="meta"><dt>المسؤول</dt><dd>${f.owner}</dd><dt>المحافظة</dt><dd>${f.place}</dd>
+        <dt>الأحواض</dt><dd>${f.ponds} حوض</dd><dt>النوع</dt><dd>${f.fish}</dd>
+        <dt>آخر زيارة</dt><dd>${dt(f.last)}</dd>
+        <dt>المستحق</dt><dd>${f.balance ? `<span class="pill ${f.balance>100000?'bad':'warn'}">${egp(f.balance)}</span>` : '<span class="pill good">لا يوجد</span>'}</dd></dl>
+        <button class="btn" data-act="newQuote" data-f="${f.id}">عرض سعر جديد</button></article>`).join('')}</div>`;
+}
+
+function visitsView(){
+  view.innerHTML = `<h1>الزيارات والتوصيات</h1><p class="sub">توصية المهندس تتحول إلى عرض سعر بنفس الأصناف والكميات بضغطة واحدة.</p>
+    <div class="cols">${visits.map(v => `
+      <article class="card"><div class="row" style="padding:0;border:0"><h3>${farm(v.farm).name}</h3><small>${dt(v.date)}</small></div>
+        <small>المهندس: ${v.eng}</small>
+        <div class="rec">${v.note}<ul>${v.recs.map(r => `<li>${item(r.item).name}: ${r.qty} ${item(r.item).unit}</li>`).join('')}</ul></div>
+        ${v.quoted ? '<button class="btn" disabled>تم إرسال عرض سعر</button>' : `<button class="btn" data-act="toQuote" data-id="${v.id}">حوّل التوصية إلى عرض سعر</button>`}
+      </article>`).join('')}</div>`;
+}
+
+function quotesView(){
+  const d = state.draft;
+  view.innerHTML = `<h1>عروض الأسعار</h1><p class="sub">اختر المزرعة وأضف الأصناف. الإجمالي يُحسب تلقائيًا.</p>
+    <div class="cols">
+      <section class="panel builder"><h2>عرض سعر جديد</h2>
+        <label class="field">المزرعة
+          <select id="farmSel"><option value="">اختر المزرعة</option>${farms.map(f => `<option value="${f.id}" ${String(d.farm)===String(f.id)?'selected':''}>${f.name}</option>`).join('')}</select></label>
+        <div class="addrow">
+          <label class="field">الصنف<select id="pick">${items.map(i => `<option value="${i.id}" ${d.pick===i.id?'selected':''}>${i.name}</option>`).join('')}</select></label>
+          <label class="field" style="flex:0 1 90px">الكمية<input id="qty" type="number" min="1" value="${d.qty}"></label>
+          <button class="btn ghost" data-act="addLine">إضافة</button>
+        </div>
+        <div id="lines"></div>
+        <label class="field" style="max-width:160px">خصم %<input id="disc" type="number" min="0" max="30" value="${d.disc}"></label>
+        <div class="totals" id="totals"></div>
+        <button class="btn" data-act="saveQuote">حفظ العرض</button>
+      </section>
+      <section class="panel"><h2>العروض السابقة</h2><div class="list">
+        ${quotes.slice().reverse().map(q => `<div class="row"><div class="t">${q.no}<small>${farm(q.farm).name} · ${dt(q.date)}</small></div>
+          <div style="text-align:left"><b>${egp(q.total)}</b><br><span class="pill ${q.status==='مقبول'?'good':q.status==='مرسل'?'info':'warn'}">${q.status}</span></div></div>`).join('')}
+      </div></section>
+    </div>`;
+  paintLines();
+}
+function paintLines(){
+  const d = state.draft;
+  $('#lines').innerHTML = d.lines.length ? `<div class="tablewrap"><table style="min-width:420px"><tbody>${d.lines.map((l, ix) => `
+    <tr><td>${item(l.id).name}</td><td class="n">${l.qty} × ${fmt(item(l.id).price)}</td><td class="n">${fmt(l.qty * item(l.id).price)}</td>
+    <td><button class="xbtn" data-act="rmLine" data-i="${ix}" aria-label="حذف البند">حذف</button></td></tr>`).join('')}</tbody></table></div>`
+    : '<div class="empty">لم تضف أصنافًا بعد.</div>';
+  paintTotals();
+}
+function quoteTotal(){
+  const sub = state.draft.lines.reduce((s, l) => s + l.qty * item(l.id).price, 0);
+  const off = sub * (state.draft.disc || 0) / 100;
+  return {sub, off, total: sub - off};
+}
+function paintTotals(){
+  const t = quoteTotal();
+  $('#totals').innerHTML = `<div><span>المجموع</span><span>${egp(t.sub)}</span></div><div><span>الخصم</span><span>${egp(t.off)}</span></div><div class="grand"><span>الإجمالي</span><span>${egp(t.total)}</span></div>`;
+}
+
+function moneyView(){
+  const owed = invoices.filter(v => !v.paid).reduce((s,v) => s + v.amount, 0);
+  const late = overdue().reduce((s,v) => s + v.amount, 0);
+  view.innerHTML = `<h1>المديونيات</h1><p class="sub">فواتير المزارع وحالة السداد.</p>
+    <div class="kpis"><div class="kpi"><small>إجمالي المستحق</small><strong>${egp(owed)}</strong></div>
+      <div class="kpi ${late?'bad':''}"><small>المتأخر</small><strong>${egp(late)}</strong></div></div>
+    <div class="tablewrap"><table><thead><tr><th>الفاتورة</th><th>المزرعة</th><th class="n">المبلغ</th><th>الاستحقاق</th><th>الحالة</th><th></th></tr></thead><tbody>
+    ${invoices.map(v => {
+      const d = daysTo(v.due);
+      const st = v.paid ? '<span class="pill good">مدفوعة</span>' : d < 0 ? `<span class="pill bad">متأخرة ${-d} يوم</span>` : `<span class="pill info">بعد ${d} يوم</span>`;
+      return `<tr><td class="n">${v.no}</td><td>${farm(v.farm).name}</td><td class="n">${egp(v.amount)}</td><td class="n">${dt(v.due)}</td><td>${st}</td>
+        <td>${v.paid ? '' : `<button class="btn ghost" data-act="pay" data-no="${v.no}">تسجيل سداد</button>`}</td></tr>`;
+    }).join('')}</tbody></table></div>`;
+}
+
+/* ---------- المبيعات اليومية والمالية ---------- */
+const sumBy = (arr, fn) => arr.reduce((s, r) => s + fn(r), 0);
+const byDate = (a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : a.id - b.id;
+const inRange = d => d && d >= '2026-11-01' && d <= '2026-12-31';
+const pct = (a, b) => b ? (a / b * 100).toFixed(1) + '%' : '—';
+function monthChips(){
+  return `<div class="tools">${MONTH_TABS.map(([k, l]) => `<button class="chip" data-act="month" data-m="${k}" aria-pressed="${state.month === k}">${l}</button>`).join('')}</div>`;
+}
+function monthData(i){
+  const k = '2026-' + String(i + 1).padStart(2, '0'), h = PAST[i] || [0, 0, 0];
+  let rev = h[0], cogs = h[1], exp = h[2];
+  sales.forEach(s => { if (s.date.startsWith(k)) { rev += s.qty * s.price; cogs += s.qty * prod(s.item).cost; } });
+  expenses.forEach(x => { if (x.date.startsWith(k)) exp += x.amt; });
+  return {rev, cogs, gross:rev - cogs, exp, net:rev - cogs - exp};
+}
+function movements(){
+  const m = [];
+  sales.forEach(s => { if (s.pay !== 'آجل') m.push({date:s.date, id:s.id, kind:'in', type:'مبيعات ' + s.pay, desc:(s.farm ? farm(s.farm).name : 'عميل نقدي') + ' · ' + prod(s.item).name, amt:s.qty * s.price}); });
+  invoices.forEach(v => { if (v.paid && v.paidOn) m.push({date:v.paidOn, id:0, kind:'in', type:'تحصيل فاتورة', desc:farm(v.farm).name + ' · ' + v.no, amt:v.amount}); });
+  purchases.forEach(p => m.push({date:p.date, id:p.id, kind:'out', type:'مشتريات', desc:p.sup + (p.item ? ' · ' + item(p.item).name : ''), amt:p.amt}));
+  expenses.forEach(x => m.push({date:x.date, id:x.id, kind:'out', type:'مصروفات', desc:x.cat + ' · ' + x.desc, amt:x.amt}));
+  m.sort(byDate);
+  let bal = OPENING_CASH;
+  m.forEach(r => { bal += r.kind === 'in' ? r.amt : -r.amt; r.bal = bal; });
+  return m;
+}
+
+function salesView(){
+  const k = state.month, f = state.sale;
+  const rows = sales.filter(s => s.date.startsWith(k)).sort(byDate);
+  const tot = r => r.qty * r.price, gp = r => r.qty * (r.price - prod(r.item).cost);
+  const days = [...new Set(rows.map(r => r.date))];
+  const payCls = {'نقدي':'good', 'تحويل':'info', 'آجل':'warn'};
+  const body = days.map(d => {
+    const dr = rows.filter(r => r.date === d);
+    return dr.map(r => `<tr><td class="n">${dt(r.date)}</td><td>${r.farm ? farm(r.farm).name : 'عميل نقدي'}</td><td>${prod(r.item).name}</td>
+      <td class="n">${fmt(r.qty)}</td><td class="n">${fmt(r.price)}</td><td class="n">${fmt(tot(r))}</td>
+      <td><span class="pill ${payCls[r.pay]}">${r.pay}</span></td><td class="n">${fmt(gp(r))}</td>
+      <td><button class="xbtn" data-act="delSale" data-id="${r.id}" aria-label="حذف العملية">حذف</button></td></tr>`).join('')
+      + `<tr class="subtotal"><td colspan="5">إجمالي يوم ${dt(d)}</td><td class="n">${fmt(sumBy(dr, tot))}</td><td></td><td class="n">${fmt(sumBy(dr, gp))}</td><td></td></tr>`;
+  }).join('');
+  view.innerHTML = `
+    <h1>المبيعات اليومية</h1><p class="sub">سجّل كل عملية بيع في سطر واحد. المخزون والمديونيات والأرباح تتحدث تلقائيًا.</p>
+    ${monthChips()}
+    <div class="kpis">
+      <div class="kpi"><small>مبيعات الشهر</small><strong>${egp(sumBy(rows, tot))}</strong></div>
+      <div class="kpi"><small>مجمل الربح</small><strong>${egp(sumBy(rows, gp))}</strong></div>
+      <div class="kpi"><small>مبيعات آجلة</small><strong>${egp(sumBy(rows.filter(r => r.pay === 'آجل'), tot))}</strong></div>
+      <div class="kpi"><small>عدد العمليات</small><strong>${rows.length}</strong></div>
+    </div>
+    <section class="panel" style="margin-bottom:16px"><h2>إضافة عملية بيع</h2>
+      <div class="formgrid">
+        <label class="field">التاريخ<input type="date" data-f="sale.date" value="${f.date}" min="2026-11-01" max="2026-12-31"></label>
+        <label class="field">العميل<select data-f="sale.farm"><option value="0" ${f.farm === 0 ? 'selected' : ''}>عميل نقدي</option>${farms.map(m => `<option value="${m.id}" ${f.farm === m.id ? 'selected' : ''}>${m.name}</option>`).join('')}</select></label>
+        <label class="field">الصنف أو الخدمة<select data-f="sale.item">${catalog.map(i => `<option value="${i.id}" ${f.item === i.id ? 'selected' : ''}>${i.name}</option>`).join('')}</select></label>
+        <label class="field">الكمية<input type="number" min="1" data-f="sale.qty" value="${f.qty}"></label>
+        <label class="field">سعر الوحدة<input type="number" min="0" id="sl-price" data-f="sale.price" value="${f.price}"></label>
+        <label class="field">الدفع<select data-f="sale.pay">${['نقدي', 'تحويل', 'آجل'].map(p => `<option ${f.pay === p ? 'selected' : ''}>${p}</option>`).join('')}</select></label>
+        <button class="btn" data-act="addSale">إضافة</button>
+      </div>
+      <p class="hint">البيع الآجل ينشئ فاتورة تستحق بعد 30 يومًا. بيع الأصناف يخصم من المخزون.</p>
+    </section>
+    <div class="tablewrap"><table style="min-width:860px"><thead><tr><th>التاريخ</th><th>العميل</th><th>الصنف</th><th class="n">الكمية</th><th class="n">سعر الوحدة</th><th class="n">الإجمالي</th><th>الدفع</th><th class="n">مجمل الربح</th><th></th></tr></thead>
+    <tbody>${body || '<tr><td colspan="9" class="empty">لا توجد عمليات في هذا الشهر.</td></tr>'}</tbody></table></div>`;
+}
+
+function purchasesView(){
+  const k = state.month, b = state.buy;
+  const rows = purchases.filter(p => p.date.startsWith(k)).sort(byDate);
+  const total = sumBy(rows, r => r.amt);
+  const sups = SUPPLIERS.map(s => [s, sumBy(rows.filter(r => r.sup === s), r => r.amt)]).sort((a, c) => c[1] - a[1]);
+  const rev = monthData(+k.slice(5) - 1).rev;
+  view.innerHTML = `
+    <h1>المشتريات</h1><p class="sub">سجّل كل عملية شراء من المورد. الكمية تُضاف للمخزون وتكلفة الصنف تُحدَّث بالمتوسط، والمبلغ يخرج من الخزينة.</p>
+    ${monthChips()}
+    <div class="kpis">
+      <div class="kpi"><small>مشتريات الشهر</small><strong>${egp(total)}</strong></div>
+      <div class="kpi"><small>عدد العمليات</small><strong>${rows.length}</strong></div>
+      <div class="kpi"><small>أكبر مورد</small><strong>${sups[0][1] ? sups[0][0] : '—'}</strong></div>
+      <div class="kpi"><small>نسبتها من المبيعات</small><strong>${pct(total, rev)}</strong></div>
+    </div>
+    <section class="panel" style="margin-bottom:16px"><h2>إضافة عملية شراء</h2>
+      <div class="formgrid">
+        <label class="field">التاريخ<input type="date" data-f="buy.date" value="${b.date}" min="2026-11-01" max="2026-12-31"></label>
+        <label class="field">المورد<select data-f="buy.sup">${SUPPLIERS.map(s => `<option ${b.sup === s ? 'selected' : ''}>${s}</option>`).join('')}</select></label>
+        <label class="field">الصنف<select data-f="buy.item">${items.map(i => `<option value="${i.id}" ${b.item === i.id ? 'selected' : ''}>${i.name}</option>`).join('')}</select></label>
+        <label class="field">الكمية<input type="number" min="1" data-f="buy.qty" value="${b.qty}"></label>
+        <label class="field">سعر الشراء للوحدة<input type="number" min="0" id="bu-cost" data-f="buy.cost" value="${b.cost}"></label>
+        <label class="field">الدفع<select data-f="buy.pay">${['نقدي', 'تحويل'].map(p => `<option ${b.pay === p ? 'selected' : ''}>${p}</option>`).join('')}</select></label>
+        <button class="btn" data-act="addBuy">إضافة</button>
+      </div>
+      <p class="hint">الدفعات المسجلة من صفحة التدفقات المالية تظهر هنا أيضًا كدفعة على الحساب بدون صنف.</p>
+    </section>
+    <div class="tablewrap"><table style="min-width:780px"><thead><tr><th>التاريخ</th><th>المورد</th><th>الصنف</th><th class="n">الكمية</th><th class="n">سعر الوحدة</th><th class="n">الإجمالي</th><th>الدفع</th><th></th></tr></thead><tbody>
+      ${rows.map(r => r.item
+        ? `<tr><td class="n">${dt(r.date)}</td><td>${r.sup}</td><td>${item(r.item).name}</td><td class="n">${fmt(r.qty)}</td><td class="n">${fmt(r.cost)}</td><td class="n">${fmt(r.amt)}</td><td>${r.pay}</td><td><button class="xbtn" data-act="delBuy" data-id="${r.id}" aria-label="حذف الشراء">حذف</button></td></tr>`
+        : `<tr><td class="n">${dt(r.date)}</td><td>${r.sup}</td><td><span class="pill info">دفعة على الحساب</span></td><td class="n">—</td><td class="n">—</td><td class="n">${fmt(r.amt)}</td><td>—</td><td></td></tr>`).join('') || '<tr><td colspan="8" class="empty">لا توجد مشتريات في هذا الشهر.</td></tr>'}
+    </tbody><tfoot><tr><td colspan="5">الإجمالي</td><td class="n">${fmt(total)}</td><td colspan="2"></td></tr></tfoot></table></div>`;
+}
+
+function cashView(){
+  const k = state.month, all = movements(), p = state.pur;
+  const before = all.filter(r => r.date < k + '-01');
+  const opening = before.length ? before[before.length - 1].bal : OPENING_CASH;
+  const rows = all.filter(r => r.date.startsWith(k));
+  const inn = sumBy(rows.filter(r => r.kind === 'in'), r => r.amt), out = sumBy(rows.filter(r => r.kind === 'out'), r => r.amt);
+  view.innerHTML = `
+    <h1>التدفقات المالية</h1><p class="sub">حركة الخزينة والبنك: كل ما دخل وكل ما خرج، مع الرصيد بعد كل حركة.</p>
+    ${monthChips()}
+    <div class="kpis">
+      <div class="kpi"><small>رصيد أول الشهر</small><strong>${egp(opening)}</strong></div>
+      <div class="kpi"><small>إجمالي الداخل</small><strong class="pos">${egp(inn)}</strong></div>
+      <div class="kpi"><small>إجمالي الخارج</small><strong class="neg">${egp(out)}</strong></div>
+      <div class="kpi"><small>صافي التدفق</small><strong class="${inn - out < 0 ? 'neg' : 'pos'}">${egp(inn - out)}</strong></div>
+      <div class="kpi"><small>رصيد آخر الشهر</small><strong>${egp(opening + inn - out)}</strong></div>
+    </div>
+    <section class="panel" style="margin-bottom:16px"><h2>تسجيل دفعة لمورد</h2>
+      <div class="formgrid">
+        <label class="field">التاريخ<input type="date" data-f="pur.date" value="${p.date}" min="2026-11-01" max="2026-12-31"></label>
+        <label class="field">المورد<select data-f="pur.sup">${SUPPLIERS.map(s => `<option ${p.sup === s ? 'selected' : ''}>${s}</option>`).join('')}</select></label>
+        <label class="field">المبلغ<input type="number" min="0" data-f="pur.amt" value="${p.amt || ''}" placeholder="0"></label>
+        <button class="btn" data-act="addPur">تسجيل</button>
+      </div>
+      <p class="hint">المبيعات الآجلة لا تدخل الخزينة إلا عند تسجيل سداد الفاتورة من صفحة المديونيات. المصروفات تُحسب من صفحة المصروفات التشغيلية.</p>
+    </section>
+    <div class="tablewrap"><table style="min-width:760px"><thead><tr><th>التاريخ</th><th>النوع</th><th>التفاصيل</th><th class="n">داخل</th><th class="n">خارج</th><th class="n">الرصيد</th></tr></thead><tbody>
+      <tr class="subtotal"><td colspan="5">رصيد أول الشهر</td><td class="n">${fmt(opening)}</td></tr>
+      ${rows.map(r => `<tr><td class="n">${dt(r.date)}</td><td>${r.type}</td><td>${r.desc}</td><td class="n in">${r.kind === 'in' ? fmt(r.amt) : ''}</td><td class="n out">${r.kind === 'out' ? fmt(r.amt) : ''}</td><td class="n">${fmt(r.bal)}</td></tr>`).join('')}
+    </tbody></table></div>`;
+}
+
+function expensesView(){
+  const k = state.month, x = state.exp;
+  const rows = expenses.filter(e => e.date.startsWith(k)).sort(byDate);
+  const total = sumBy(rows, r => r.amt);
+  const cats = EXP_CATS.map(c => [c, sumBy(rows.filter(r => r.cat === c), r => r.amt)]).filter(c => c[1] > 0).sort((a, b) => b[1] - a[1]);
+  const rev = monthData(+k.slice(5) - 1).rev;
+  view.innerHTML = `
+    <h1>المصروفات التشغيلية</h1><p class="sub">إيجار ورواتب ومواصلات وغيرها. تُخصم من مجمل الربح لحساب صافي الربح.</p>
+    ${monthChips()}
+    <div class="kpis">
+      <div class="kpi"><small>مصروفات الشهر</small><strong>${egp(total)}</strong></div>
+      <div class="kpi"><small>أكبر بند</small><strong>${cats.length ? cats[0][0] : '—'}</strong></div>
+      <div class="kpi"><small>نسبتها من المبيعات</small><strong>${pct(total, rev)}</strong></div>
+    </div>
+    <div class="cols" style="margin-bottom:16px">
+      <section class="panel"><h2>إضافة مصروف</h2>
+        <div class="formgrid">
+          <label class="field">التاريخ<input type="date" data-f="exp.date" value="${x.date}" min="2026-11-01" max="2026-12-31"></label>
+          <label class="field">البند<select data-f="exp.cat">${EXP_CATS.map(c => `<option ${x.cat === c ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
+          <label class="field">الوصف<input type="text" data-f="exp.desc" value="${x.desc}" placeholder="مثال: بنزين"></label>
+          <label class="field">المبلغ<input type="number" min="0" data-f="exp.amt" value="${x.amt || ''}" placeholder="0"></label>
+          <button class="btn" data-act="addExp">إضافة</button>
+        </div></section>
+      <section class="panel"><h2>توزيع المصروفات</h2>
+        ${cats.length ? cats.map(([c, v]) => `<div class="catrow"><span>${c}</span><div class="bar wide"><i style="width:${Math.round(v / cats[0][1] * 100)}%"></i></div><b>${fmt(v)}</b></div>`).join('') : '<div class="empty">لا توجد مصروفات في هذا الشهر.</div>'}
+      </section>
+    </div>
+    <div class="tablewrap"><table style="min-width:620px"><thead><tr><th>التاريخ</th><th>البند</th><th>الوصف</th><th class="n">المبلغ</th><th></th></tr></thead><tbody>
+      ${rows.map(r => `<tr><td class="n">${dt(r.date)}</td><td>${r.cat}</td><td>${r.desc}</td><td class="n">${fmt(r.amt)}</td><td><button class="xbtn" data-act="delExp" data-id="${r.id}" aria-label="حذف المصروف">حذف</button></td></tr>`).join('') || '<tr><td colspan="5" class="empty">لا توجد مصروفات في هذا الشهر.</td></tr>'}
+    </tbody><tfoot><tr><td colspan="3">الإجمالي</td><td class="n">${fmt(total)}</td><td></td></tr></tfoot></table></div>`;
+}
+
+function profitChart(ms, cur){
+  const W = 560, H = 250, L = 44, R = 10, T = 22, B = 30;
+  const mx = Math.max(...ms.map(m => m.net), 1), mn = Math.min(...ms.map(m => m.net), 0);
+  const raw = mx / 4, pow = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 2.5, 5, 10].map(s => s * pow).find(s => s >= raw);
+  const top = step * Math.ceil(mx / step), bot = mn < 0 ? -step * Math.ceil(-mn / step) : 0;
+  const y = v => T + (top - v) / (top - bot) * (H - T - B);
+  const bw = (W - L - R) / 12;
+  let g = '';
+  for (let j = Math.round(bot / step); j <= Math.round(top / step); j++) {
+    const v = j * step;
+    g += `<line class="gl" x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/><text class="ax" x="${L - 6}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end">${fmt(Math.round(v / 1000))}</text>`;
+  }
+  ms.forEach((m, i) => {
+    const x = L + i * bw + bw * 0.18, w = bw * 0.64, y0 = y(0), y1 = y(m.net), yt = Math.min(y0, y1);
+    g += `<rect class="${m.net >= 0 ? 'bp' : 'bn'}${i === cur ? ' part' : ''}" x="${x.toFixed(1)}" y="${yt.toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(1, Math.abs(y1 - y0)).toFixed(1)}" rx="2"/>`
+       + `<text class="ax" x="${(x + w / 2).toFixed(1)}" y="${(yt - 4).toFixed(1)}" text-anchor="middle">${fmt(Math.round(m.net / 1000))}</text>`
+       + `<text class="ax" x="${(x + w / 2).toFixed(1)}" y="${H - 10}" text-anchor="middle">${i + 1}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" style="min-width:540px;width:100%;direction:ltr" role="img" aria-label="صافي الربح لكل شهر بالألف جنيه">${g}</svg>`;
+}
+
+function profitView(){
+  const cur = TODAY.getUTCMonth();
+  const ms = MN.map((n, i) => Object.assign({n, i}, monthData(i)));
+  const yr = {rev:sumBy(ms, m => m.rev), cogs:sumBy(ms, m => m.cogs), gross:sumBy(ms, m => m.gross), exp:sumBy(ms, m => m.exp), net:sumBy(ms, m => m.net)};
+  const best = ms.reduce((b, m) => m.net > b.net ? m : b, ms[0]);
+  view.innerHTML = `
+    <h1>الأرباح</h1><p class="sub">صافي الربح = المبيعات − تكلفة البضاعة المباعة − المصروفات التشغيلية. يتحدث تلقائيًا مع كل بيع أو مصروف.</p>
+    <div class="kpis">
+      <div class="kpi"><small>صافي ربح 2026 حتى الآن</small><strong class="${yr.net < 0 ? 'neg' : 'pos'}">${egp(yr.net)}</strong></div>
+      <div class="kpi"><small>مبيعات السنة</small><strong>${egp(yr.rev)}</strong></div>
+      <div class="kpi"><small>هامش صافي الربح</small><strong>${pct(yr.net, yr.rev)}</strong></div>
+      <div class="kpi"><small>أفضل شهر</small><strong>${best.n}</strong></div>
+    </div>
+    <section class="panel" style="margin-bottom:16px"><h2>صافي الربح الشهري (بالألف ج.م)</h2>
+      <div class="chartwrap">${profitChart(ms, cur)}</div>
+      <p class="hint">المحور الأفقي هو رقم الشهر. ${MN[cur]} بلون أفتح لأنه لم يكتمل، والإيجار والرواتب مسجلان من أول الشهر.</p>
+    </section>
+    <div class="tablewrap"><table style="min-width:780px"><thead><tr><th>الشهر</th><th class="n">المبيعات</th><th class="n">تكلفة البضاعة</th><th class="n">مجمل الربح</th><th class="n">المصروفات</th><th class="n">صافي الربح</th><th class="n">الهامش</th></tr></thead><tbody>
+      ${ms.map(m => `<tr><td>${m.n}${m.i === cur ? ' <span class="pill warn">لم يكتمل</span>' : ''}</td><td class="n">${fmt(m.rev)}</td><td class="n">${fmt(m.cogs)}</td><td class="n">${fmt(m.gross)}</td><td class="n">${fmt(m.exp)}</td><td class="n ${m.net < 0 ? 'neg' : 'pos'}"><b>${fmt(m.net)}</b></td><td class="n">${pct(m.net, m.rev)}</td></tr>`).join('')}
+    </tbody><tfoot><tr><td>إجمالي السنة</td><td class="n">${fmt(yr.rev)}</td><td class="n">${fmt(yr.cogs)}</td><td class="n">${fmt(yr.gross)}</td><td class="n">${fmt(yr.exp)}</td><td class="n ${yr.net < 0 ? 'neg' : 'pos'}">${fmt(yr.net)}</td><td class="n">${pct(yr.net, yr.rev)}</td></tr></tfoot></table></div>
+    <p class="hint">يناير حتى أكتوبر مدخلة كإجماليات شهرية تجريبية. نوفمبر وديسمبر محسوبان من العمليات المسجلة في الصفحات السابقة.</p>`;
+}
+
+const views = {home, stock, farms:farmsView, visits:visitsView, quotes:quotesView, sales:salesView, purchases:purchasesView, money:moneyView, cash:cashView, expenses:expensesView, profit:profitView};
+function render(){
+  const n = (location.hash || '#home').slice(1);
+  const name = views[n] ? n : 'home';
+  document.querySelectorAll('.rail a').forEach(a => a.setAttribute('aria-current', a.dataset.v === name ? 'page' : 'false'));
+  if (name !== 'home') {
+    state.trail = state.trail.filter(t => t.v !== name);
+    state.trail.unshift({v:name, at:new Date().toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'})});
+  }
+  badges(); views[name](); window.scrollTo(0, 0);
+}
+function go(n){ if (location.hash === '#' + n) render(); else location.hash = n; }
+
+const actions = {
+  go: d => go(d.v),
+  backup: () => {
+    const blob = new Blob([JSON.stringify({d:DATA, seq, inv:state.inv})], {type:'application/json'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = 'aqua-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a); a.click(); a.remove(); toast('تم حفظ النسخة الاحتياطية');
+  },
+  restore: () => $('#rf').click(),
+  month: d => { state.month = d.m; views[(location.hash || '#home').slice(1)]?.(); },
+  addSale: () => {
+    const f = state.sale, p = prod(f.item);
+    if (!inRange(f.date)) return toast('اختر تاريخًا بين نوفمبر وديسمبر 2026');
+    if (!(f.qty > 0) || !(f.price >= 0)) return toast('راجع الكمية والسعر');
+    if (f.pay === 'آجل' && !f.farm) return toast('البيع الآجل يحتاج مزرعة محددة');
+    if (!p.svc && f.qty > p.qty) return toast('الكمية أكبر من المتاح في المخزون');
+    const row = {id:++seq, date:f.date, farm:f.farm, item:f.item, qty:f.qty, price:f.price, pay:f.pay, deducted:!p.svc};
+    if (!p.svc) p.qty -= row.qty;
+    if (f.pay === 'آجل') {
+      const no = 'INV-' + (++state.inv), due = new Date(f.date); due.setDate(due.getDate() + 30);
+      invoices.push({no, farm:row.farm, amount:row.qty * row.price, due:due.toISOString().slice(0, 10), paid:false});
+      farm(row.farm).balance += row.qty * row.price; row.inv = no;
+    }
+    sales.push(row); state.month = f.date.slice(0, 7); badges(); salesView(); toast('تمت إضافة عملية البيع');
+  },
+  delSale: d => {
+    const i = sales.findIndex(s => s.id === +d.id), s = sales[i];
+    const vi = s.inv ? invoices.findIndex(v => v.no === s.inv) : -1;
+    if (vi >= 0 && invoices[vi].paid) return toast('الفاتورة مسددة، لا يمكن حذف هذا البيع');
+    if (s.deducted) prod(s.item).qty += s.qty;
+    if (vi >= 0) { farm(invoices[vi].farm).balance -= invoices[vi].amount; invoices.splice(vi, 1); }
+    sales.splice(i, 1); badges(); salesView(); toast('تم حذف العملية');
+  },
+  addBuy: () => {
+    const f = state.buy, p = item(f.item);
+    if (!inRange(f.date)) return toast('اختر تاريخًا بين نوفمبر وديسمبر 2026');
+    if (!(f.qty > 0) || !(f.cost > 0)) return toast('راجع الكمية وسعر الشراء');
+    const prev = p.cost;
+    p.cost = Math.round((p.qty * prev + f.qty * f.cost) / (p.qty + f.qty));
+    p.qty += f.qty;
+    purchases.push({id:++seq, date:f.date, sup:f.sup, amt:f.qty * f.cost, item:f.item, qty:f.qty, cost:f.cost, prevCost:prev, pay:f.pay});
+    state.month = f.date.slice(0, 7); badges(); purchasesView(); toast('تمت إضافة عملية الشراء');
+  },
+  delBuy: d => {
+    const i = purchases.findIndex(x => x.id === +d.id), r = purchases[i], p = item(r.item);
+    if (p.qty < r.qty) return toast('لا يمكن الحذف: جزء من الكمية بيع بالفعل');
+    p.qty -= r.qty; p.cost = r.prevCost;
+    purchases.splice(i, 1); badges(); purchasesView(); toast('تم حذف عملية الشراء');
+  },
+  addExp: () => {
+    const x = state.exp;
+    if (!inRange(x.date)) return toast('اختر تاريخًا بين نوفمبر وديسمبر 2026');
+    if (!(x.amt > 0)) return toast('اكتب مبلغ المصروف');
+    expenses.push({id:++seq, date:x.date, cat:x.cat, desc:x.desc.trim() || '—', amt:x.amt});
+    state.exp.desc = ''; state.exp.amt = 0; state.month = x.date.slice(0, 7); expensesView(); toast('تمت إضافة المصروف');
+  },
+  delExp: d => { expenses.splice(expenses.findIndex(x => x.id === +d.id), 1); expensesView(); toast('تم حذف المصروف'); },
+  addPur: () => {
+    const p = state.pur;
+    if (!inRange(p.date)) return toast('اختر تاريخًا بين نوفمبر وديسمبر 2026');
+    if (!(p.amt > 0)) return toast('اكتب مبلغ الدفعة');
+    purchases.push({id:++seq, date:p.date, sup:p.sup, amt:p.amt});
+    state.pur.amt = 0; state.month = p.date.slice(0, 7); cashView(); toast('تم تسجيل الدفعة');
+  },
+  cat: d => { state.cat = d.c; stock(); },
+  newQuote: d => { state.draft = {farm:d.f, lines:[], disc:0, pick:1, qty:1}; go('quotes'); },
+  toQuote: d => {
+    const v = visits.find(x => x.id === +d.id);
+    state.draft = {farm:String(v.farm), lines:v.recs.map(r => ({id:r.item, qty:r.qty})), disc:0, pick:1, qty:1};
+    v.quoted = true; go('quotes'); toast('تم نقل التوصية إلى عرض سعر جديد');
+  },
+  addLine: () => {
+    const d = state.draft, id = +$('#pick').value, qty = Math.max(1, +$('#qty').value || 1);
+    const ex = d.lines.find(l => l.id === id);
+    if (ex) ex.qty += qty; else d.lines.push({id, qty});
+    d.pick = id; paintLines();
+  },
+  rmLine: d => { state.draft.lines.splice(+d.i, 1); paintLines(); },
+  saveQuote: () => {
+    const d = state.draft;
+    if (!d.farm) return toast('اختر المزرعة أولًا');
+    if (!d.lines.length) return toast('أضف صنفًا واحدًا على الأقل');
+    const t = quoteTotal();
+    quotes.push({no:'Q-2026-' + String(189 + quotes.length - 2).padStart(4, '0'), farm:+d.farm, date:'2026-12-04', total:t.total, status:'مسودة'});
+    state.draft = {farm:'', lines:[], disc:0, pick:1, qty:1};
+    quotesView(); toast('تم حفظ عرض السعر');
+  },
+  pay: d => {
+    const v = invoices.find(x => x.no === d.no); v.paid = true; v.paidOn = '2026-12-04';
+    farm(v.farm).balance = Math.max(0, farm(v.farm).balance - v.amount);
+    badges(); moneyView(); toast('تم تسجيل السداد');
+  }
+};
+view.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) { actions[b.dataset.act]?.(b.dataset); save(); } });
+view.addEventListener('input', e => {
+  if (e.target.id === 'q') { state.q = e.target.value; paintStock(); }
+  if (e.target.id === 'disc') { state.draft.disc = Math.min(30, Math.max(0, +e.target.value || 0)); paintTotals(); }
+  if (e.target.id === 'qty') state.draft.qty = Math.max(1, +e.target.value || 1);
+  const key = e.target.dataset.f;
+  if (key) {
+    const [o, k] = key.split('.');
+    state[o][k] = (e.target.type === 'number' || k === 'item' || (o === 'sale' && k === 'farm')) ? +e.target.value : e.target.value;
+    if (key === 'buy.item') { const c = item(state.buy.item).cost; state.buy.cost = c; const el = $('#bu-cost'); if (el) el.value = c; }
+    if (key === 'sale.item') { const p = prod(state.sale.item); state.sale.price = p.price; const el = $('#sl-price'); if (el) el.value = p.price; }
+  }
+});
+view.addEventListener('change', e => {
+  if (e.target.id === 'rf' && e.target.files[0]) {
+    const r = new FileReader();
+    r.onload = () => { try { const s = JSON.parse(r.result); if (!s.d) throw 0; applyData(s); save(); render(); toast('تمت استعادة النسخة'); } catch (x) { toast('الملف غير صالح'); } };
+    r.readAsText(e.target.files[0]);
+  }
+  if (e.target.id === 'farmSel') state.draft.farm = e.target.value;
+  if (e.target.id === 'pick') state.draft.pick = +e.target.value;
+});
+const KEY = 'aqua-erp-v1';
+const DATA = {items, farms, visits, invoices, quotes, sales, expenses, purchases};
+function applyData(s){
+  for (const k in DATA) if (Array.isArray(s.d[k])) { DATA[k].length = 0; DATA[k].push(...s.d[k]); }
+  catalog.length = 0; catalog.push(...items, ...services);
+  seq = s.seq; state.inv = s.inv;
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify({d:DATA, seq, inv:state.inv})); } catch (e) {} }
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.d) applyData(s); } catch (e) {}
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+window.addEventListener('hashchange', render);
+render();
+</script>
+
+</body></html>
